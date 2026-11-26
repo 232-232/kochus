@@ -8,7 +8,7 @@ import photo13 from "../../assets/photo13.jpeg";
 import photo14 from "../../assets/photo14.jpeg";
 import photo15 from "../../assets/photo15.jpeg";
 import photo16 from "../../assets/photo16.jpeg";
-import couple from '../../assets/couple.PNG';
+import couple from '../../assets/heavencouple.jpeg';
 
 
 export const STORIES = [

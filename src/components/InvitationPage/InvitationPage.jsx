@@ -23,9 +23,9 @@ export default function InvitationPage({ onNavigateToGift, onProgress, restoreSc
   useEffect(() => {
     const updateJourneyProgress = () => {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = maxScroll <= 0 ? 100 : Math.min(1, window.scrollY / maxScroll);
+      const progress = maxScroll <= 0 ? 1 : Math.min(1, window.scrollY / maxScroll);
       const atEnd = maxScroll <= 0 || window.scrollY >= maxScroll - 24;
-      onProgress?.(Math.round(72 + progress * 28));
+      onProgress?.(Math.round(72 + progress * 18));
       setJourneyComplete(atEnd);
     };
 

@@ -466,6 +466,23 @@
   color: #644957;
 }
 
+.invite-hero .hero-kicker,
+.invite-hero h1,
+.invite-hero .hero-line,
+.invite-hero .hero-note,
+.invite-hero .hero-scroll-btn {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(34, 20, 33, 0.85);
+}
+
+.invite-hero .hero-scroll-btn:hover {
+  color: #fff;
+}
+
+.invite-hero .mouse-wheel {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
 .birthday-gallery {
   width: min(1120px, calc(100% - 3rem));
   margin: 0 auto 8rem;
@@ -595,6 +612,12 @@
 ========================================================================= */
 .story-track {
   position: relative;
+}
+
+.story-step {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .story-scene {
@@ -727,13 +750,6 @@
   font: 500 clamp(2.2rem, 6vw, 4.5rem) 'Cormorant Garamond', serif;
 }
 
-.gift-message {
-  max-width: 38rem;
-  margin: 1rem auto 2rem;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.8;
-}
-
 .gift-photo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -744,7 +760,7 @@
   display: block;
   width: 100%;
   max-height: 65vh;
-  object-fit: cover;
+  object-fit: contain;
   border: 7px solid rgba(255, 255, 255, 0.85);
   border-radius: 1rem;
   box-shadow: 0 16px 38px rgba(104, 57, 78, 0.15);
@@ -759,11 +775,16 @@
 .gift-complete {
   width: fit-content;
   margin: 2rem auto 0;
+  visibility: hidden;
   padding: 1rem 2rem;
   border: 1px solid rgba(141, 77, 110, 0.24);
   border-radius: 1.5rem;
   background: rgba(255, 255, 255, 0.62);
   box-shadow: 0 12px 32px rgba(104, 57, 78, 0.1);
+}
+
+.gift-complete.is-visible {
+  visibility: visible;
 }
 
 .gift-complete p,

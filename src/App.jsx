@@ -7,6 +7,7 @@ import HeavenGarden from './components/InvitationPage/HeavenGarden';
 import InvitationPage from './components/InvitationPage/InvitationPage';
 import GiftPage from './components/InvitationPage/GiftPage';
 import backgroundMusic from './assets/bg.m4a';
+import dudeMusic from './assets/dude.m4a';
 import './App.css';
 
 export default function App() {
@@ -16,11 +17,14 @@ export default function App() {
   const [invitationScrollY, setInvitationScrollY] = useState(0);
   const [journeyProgress, setJourneyProgress] = useState(0);
   const audioRef = useRef(null);
+  const musicStartedRef = useRef(false);
+  const activeMusicRef = useRef(backgroundMusic);
   const heartSceneRetireTimerRef = useRef(null);
 
   const handleUnlock = () => {
     const audio = audioRef.current;
     if (audio) {
+      musicStartedRef.current = true;
       audio.volume = 0.4;
       audio.muted = false;
       audio.loop = true;
@@ -33,6 +37,21 @@ export default function App() {
     setPage('heart');
   };
 
+  useEffect(() => {
+    if (!musicStartedRef.current || !audioRef.current) return;
+
+    const nextMusic = page === 'invitation' || page === 'gift' ? dudeMusic : backgroundMusic;
+    if (activeMusicRef.current === nextMusic) return;
+
+    const audio = audioRef.current;
+    activeMusicRef.current = nextMusic;
+    audio.src = nextMusic;
+    audio.load();
+    audio.play().catch((error) => {
+      console.error(`Unable to play ${page === 'gift' || page === 'invitation' ? 'dude.m4a' : 'bg.m4a'}.`, error);
+    });
+  }, [page]);
+
   const handleHeartComplete = useCallback(() => {
     setJourneyProgress(20);
     setPage('surprise');
@@ -43,7 +62,7 @@ export default function App() {
   }, []);
   const handleNavigateToGift = useCallback(() => {
     setInvitationScrollY(window.scrollY);
-    setJourneyProgress(100);
+    setJourneyProgress((progress) => Math.max(progress, 90));
     setPage('gift');
   }, []);
   const handleReturnToInvitation = useCallback(() => setPage('invitation'), []);
@@ -133,6 +152,7 @@ export default function App() {
           {page === 'gift' && (
             <GiftPage
               onBack={handleReturnToInvitation}
+              onProgress={handleJourneyProgress}
             />
           )}
         </motion.div>
